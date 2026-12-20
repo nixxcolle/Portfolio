@@ -641,7 +641,7 @@ function App() {
 
             <h1 className="hero-title">
               HELLO, I'M <br />
-              <span className="hero-name-gradient">RISAJUNE BERNADA TENORIA</span>
+              <span className="hero-name-gradient">RISAJUNE TENORIA</span>
             </h1>
 
             <p className="hero-role">
@@ -714,7 +714,7 @@ function App() {
                 <div className="hero-glow-back"></div>
                 <img
                   src={BASE + 'images/picprofile-o.png'}
-                  alt="Risajune Bernada Tenoria"
+                  alt="Risajune Tenoria"
                   className="hero-img"
                   fetchpriority="high"
                   decoding="async"
@@ -773,7 +773,7 @@ function App() {
                     <img src={BASE + 'images/picprofile-o.png'} alt="Risajune Avatar" className="story-avatar" />
                   </div>
                   <div>
-                    <h3 className="story-author">Risajune Bernada Tenoria</h3>
+                    <h3 className="story-author">Risajune  Tenoria</h3>
                     <p className="story-caption">BS Computer Engineering • Samar State University</p>
                   </div>
                 </div>
@@ -1736,7 +1736,7 @@ function App() {
             <div className="footer-brand">
               <a href="#home" className="footer-logo" onClick={(e) => handleNavClick(e, 'home')}>
                 <ion-icon name="terminal-outline" className="footer-logo-icon"></ion-icon>
-                <span>Risajune Bernada Tenoria</span>
+                <span>Risajune Tenoria</span>
               </a>
               <p className="footer-bio">
                 Computer Engineering student crafting resilient digital hardware & full-stack software solutions.
@@ -1769,7 +1769,7 @@ function App() {
 
           <div className="footer-bottom-row">
             <p className="footer-copyright-text">
-              © {new Date().getFullYear()} Risajune Bernada Tenoria. Designed & Built with Pride.
+              © {new Date().getFullYear()} Risajune Tenoria. Designed & Built with Pride.
             </p>
 
             <div className="footer-social-icons">
