@@ -1,12 +1,12 @@
-.loading-screen { position: fixed; z-index: 9999; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; background: #101412; transition: opacity .23s ease, visibility .23s; }
+.loading-screen { position: fixed; z-index: 9999; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; background: #0c0b0f; transition: opacity .23s ease, visibility .23s; }
 .loading-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
-.loading-bg-glow { position: absolute; z-index: -1; width: min(650px, 100%); height: 650px; border-radius: 50%; background: radial-gradient(circle, #b8edc90b, transparent 68%); }
+.loading-bg-glow { position: absolute; z-index: -1; width: min(650px, 100%); height: 650px; border-radius: 50%; background: radial-gradient(circle, #ff65ae0b, transparent 68%); }
 .loading-icons { display: flex; gap: 12px; margin-bottom: 28px; }
-.loading-icon-box { width: 48px; height: 48px; display: grid; place-items: center; color: var(--primary); background: #b8edc907; border: 1px solid #b8edc92a; border-radius: 12px; font-size: 23px; }
+.loading-icon-box { width: 48px; height: 48px; display: grid; place-items: center; color: var(--primary); background: #ff65ae07; border: 1px solid #ff65ae2a; border-radius: 12px; font-size: 23px; }
 .loading-text-container { text-align: center; }
-.loading-title { font: 11px var(--font-mono); letter-spacing: .2em; color: #a9bbae; margin-bottom: 14px; }
+.loading-title { font: 11px var(--font-mono); letter-spacing: .2em; color: #bba6ba; margin-bottom: 14px; }
 .loading-subtitle { font-size: clamp(1.3rem, 5vw, 2rem); line-height: 1.4; font-weight: 600; letter-spacing: -.03em; }
 .loading-badge { display: flex; align-items: center; gap: 8px; color: var(--primary); font: 12px var(--font-mono); margin-top: 22px; }
-.loading-progress-container { width: min(280px, 80%); height: 2px; margin-top: 32px; border-radius: 2px; background: #314337; overflow: hidden; }
+.loading-progress-container { width: min(280px, 80%); height: 2px; margin-top: 32px; border-radius: 2px; background: #382637; overflow: hidden; }
 .loading-progress-bar { height: 100%; background: var(--primary); transition: width .4s ease; }
 @media (prefers-reduced-motion: reduce) { .loading-screen, .loading-progress-bar { transition: none; } }
