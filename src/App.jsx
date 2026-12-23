@@ -29,7 +29,6 @@ function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [isLoaded, setIsLoaded] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
 
   // Contact form state
@@ -106,8 +105,6 @@ function App() {
     let revealObserver;
     // Observe after layout without hiding content while JavaScript initializes.
     const timer = setTimeout(() => {
-      setIsLoaded(true);
-
       revealObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -420,7 +417,7 @@ function App() {
         {/* =========================================================
             SECTION 1: HERO / INTRODUCTION (#home)
            ========================================================= */}
-        <section className={`hero container ${isLoaded ? 'hero-animated' : ''}`} id="home">
+        <section className="hero container hero-animated" id="home">
           <div className="hero-content">
             <h1 className="hero-title">
               <span className="hero-greeting">

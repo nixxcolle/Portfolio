@@ -1,56 +1,40 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import './LoadingScreen.css';
 
-const LoadingScreen = ({ onFinish }) => {
-    const [progress, setProgress] = useState(0);
-    const [isLeaving, setIsLeaving] = useState(false);
+export default function LoadingScreen({ onFinish }) {
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches) {
+      onFinish();
+      return;
+    }
+    // Also release the overlay if browser settings suppress CSS animations.
+    const fallback = setTimeout(onFinish, 900);
+    motion.addEventListener('change', onFinish);
+    return () => {
+      clearTimeout(fallback);
+      motion.removeEventListener('change', onFinish);
+    };
+  }, [onFinish]);
 
-    useEffect(() => {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const start = setTimeout(() => setProgress(100), 30);
-        const leave = setTimeout(() => setIsLeaving(true), reduceMotion ? 80 : 420);
-        const finish = setTimeout(onFinish, reduceMotion ? 100 : 650);
-        return () => {
-            clearTimeout(start);
-            clearTimeout(leave);
-            clearTimeout(finish);
-        };
-    }, [onFinish]);
-
-    return (
-        <div className={`loading-screen ${isLeaving ? 'fade-out' : ''}`} role="status" aria-live="polite">
-            <div className="loading-bg-glow"></div>
-            
-            <div className="loading-icons animate-in">
-                <div className="loading-icon-box">
-                    <ion-icon name="code-slash-outline"></ion-icon>
-                </div>
-                <div className="loading-icon-box">
-                    <ion-icon name="layers-outline"></ion-icon>
-                </div>
-                <div className="loading-icon-box">
-                    <ion-icon name="flash-outline"></ion-icon>
-                </div>
-            </div>
-
-            <div className="loading-text-container animate-in">
-                <h3 className="loading-title">WELCOME TO MY</h3>
-                <h2 className="loading-subtitle">PORTFOLIO WEBSITE</h2>
-            </div>
-
-            <div className="loading-badge animate-in">
-                 <ion-icon name="globe-outline"></ion-icon>
-                 <span>risajunetenoria.com</span>
-            </div>
-
-            <div className="loading-progress-container animate-in">
-                <div 
-                    className="loading-progress-bar" 
-                    style={{ width: `${progress}%` }}
-                ></div>
-            </div>
-        </div>
-    );
-};
-
-export default LoadingScreen;
+  return (
+    <div className="loading-screen" role="status" onAnimationEnd={event => {
+      if (event.target === event.currentTarget) onFinish();
+    }}>
+      <div className="intro-lockup">
+        <svg className="intro-mark" viewBox="0 0 160 120" aria-hidden="true">
+          <ellipse cx="80" cy="60" rx="76" ry="30" transform="rotate(-24 80 60)" />
+          <ellipse cx="80" cy="60" rx="55" ry="55" strokeDasharray="2 6" />
+          <rect x="47" y="27" width="66" height="66" rx="19" />
+          <path d="M63 49l12 11-12 11m17 0h16" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="intro-star" d="M126 13q1 12 13 13-12 1-13 13-1-12-13-13 12-1 13-13Z" />
+          <circle cx="26" cy="98" r="4" />
+        </svg>
+        <p className="intro-kicker">WELCOME TO MY</p>
+        <p className="intro-heading">Portfolio <em>Website</em></p>
+        <div className="intro-track" aria-hidden="true" />
+        <p className="intro-domain">risajunetenoria.com</p>
+      </div>
+    </div>
+  );
+}

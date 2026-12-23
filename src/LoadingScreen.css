@@ -1,12 +1,92 @@
-.loading-screen { position: fixed; z-index: 9999; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; background: #0c0b0f; transition: opacity .23s ease, visibility .23s; }
-.loading-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
-.loading-bg-glow { position: absolute; z-index: -1; width: min(650px, 100%); height: 650px; border-radius: 50%; background: radial-gradient(circle, #ff65ae0b, transparent 68%); }
-.loading-icons { display: flex; gap: 12px; margin-bottom: 28px; }
-.loading-icon-box { width: 48px; height: 48px; display: grid; place-items: center; color: var(--primary); background: #ff65ae07; border: 1px solid #ff65ae2a; border-radius: 12px; font-size: 23px; }
-.loading-text-container { text-align: center; }
-.loading-title { font: 11px var(--font-mono); letter-spacing: .2em; color: #bba6ba; margin-bottom: 14px; }
-.loading-subtitle { font-size: clamp(1.3rem, 5vw, 2rem); line-height: 1.4; font-weight: 600; letter-spacing: -.03em; }
-.loading-badge { display: flex; align-items: center; gap: 8px; color: var(--primary); font: 12px var(--font-mono); margin-top: 22px; }
-.loading-progress-container { width: min(280px, 80%); height: 2px; margin-top: 32px; border-radius: 2px; background: #382637; overflow: hidden; }
-.loading-progress-bar { height: 100%; background: var(--primary); transition: width .4s ease; }
-@media (prefers-reduced-motion: reduce) { .loading-screen, .loading-progress-bar { transition: none; } }
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 35% 42%, #ff75aa15, transparent 46%),
+    radial-gradient(ellipse at 70% 55%, #79cde51a, transparent 48%),
+    var(--bg-main);
+  animation: intro-exit 650ms ease-in-out both;
+}
+@keyframes intro-exit {
+  0%, 64% { opacity: 1 }
+  100% { opacity: 0 }
+}
+.loading-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(#b5caff0a 1px, transparent 1px),
+                    linear-gradient(90deg, #b5caff0a 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse, black, transparent 72%);
+}
+.intro-lockup {
+  position: relative;
+  text-align: center;
+  width: 94%;
+}
+.intro-mark {
+  display: block;
+  width: min(150px, 34vw, 32vh);
+  margin: 0 auto clamp(10px, 3vh, 26px);
+  fill: none;
+  stroke: var(--primary);
+}
+.intro-mark ellipse { stroke: #9baacf80 }
+.intro-mark rect { fill: #251e32; stroke-width: 1.6 }
+.intro-mark circle { fill: var(--primary) }
+.intro-star { fill: var(--mint); stroke: none; transform-box: fill-box; transform-origin: center }
+.intro-kicker, .intro-domain {
+  font: 500 clamp(.7rem, 1vw, .8rem)/1.5 var(--font-mono);
+}
+.intro-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--mint);
+  letter-spacing: .22em;
+}
+.intro-kicker::before, .intro-kicker::after {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: #8cdece66;
+}
+.intro-heading {
+  margin-top: 8px;
+  color: var(--white);
+  font: 700 clamp(1.8rem, 9.4vw, 4.5rem)/1.12 var(--font-editorial);
+  letter-spacing: -.045em;
+}
+.intro-heading em { color: var(--primary); font-weight: 600 }
+.intro-track {
+  width: min(240px, 58vw);
+  height: 3px;
+  margin: clamp(16px, 4vh, 32px) auto 12px;
+  background: var(--border-card);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.intro-track::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), #c5baff, var(--mint));
+  transform-origin: left;
+}
+.intro-domain { color: var(--text-muted); letter-spacing: .045em }
+@media (prefers-reduced-motion: no-preference) {
+  .intro-track::after { animation: intro-fill 420ms ease-out both }
+  .intro-star { animation: intro-twinkle 420ms ease-out both }
+  .intro-lockup { animation: intro-arrive 180ms ease-out }
+}
+@keyframes intro-fill { from { transform: scaleX(0) } }
+@keyframes intro-twinkle { from { transform: scale(.4) rotate(-60deg) } }
+@keyframes intro-arrive { from { opacity: .55; transform: translateY(6px) } }
+@media (prefers-reduced-motion: reduce) {
+  .loading-screen { display: none }
+}
