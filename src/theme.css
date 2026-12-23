@@ -124,3 +124,69 @@
 @media (prefers-reduced-motion:reduce),print {
   .skills-reel ul[aria-hidden], #project-catalog [aria-hidden].modern-project-card { display:none }
 }
+
+@media screen {
+  main > #contact {
+    padding-block: clamp(24px, 3vw, 44px);
+    scroll-margin-top: 0;
+  }
+  #contact > .container {
+    max-width: 1160px;
+    padding-inline: clamp(14px, 5vw, 56px);
+  }
+  #contact .modern-contact-card {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: clamp(20px, 2.5vw, 32px);
+    padding: clamp(16px, 2vw, 26px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    align-items: center;
+  }
+  #contact :is(.contact-info-column, .contact-form-column, .form-field) { min-width: 0 }
+  #contact .section-header-modern { margin-bottom: 8px }
+  #contact .section-tag-modern { margin-bottom: 4px }
+  #contact .section-title-modern { font-size: clamp(1.65rem, 2.6vw, 2rem) }
+  #contact :is(.section-subtitle-modern, .contact-info-body, .form-subtitle) {
+    font-size: .9rem;
+    line-height: 1.5;
+    margin-top: 5px;
+  }
+  #contact :is(.contact-info-heading, .form-title) {
+    font-size: clamp(1.22rem, 1.75vw, 1.42rem);
+    line-height: 1.2;
+  }
+  #contact .contact-info-heading { margin-top: 3px }
+  #contact .contact-channels { gap: 7px; line-height: 1.4 }
+  #contact .email-box { flex-wrap: nowrap }
+  #contact .copy-email-btn { margin: 0 0 0 auto }
+  #contact .social-connect-block { margin-top: 10px; padding-top: 6px }
+  #contact .social-links-grid { margin-top: 5px }
+  #contact .social-btn { justify-content: center; padding: 6px 10px; gap: 6px; font-size: .8rem }
+  #contact .contact-form-column { padding: clamp(14px, 1.5vw, 20px) }
+  #contact .contact-form-modern { gap: 9px; grid-template-columns: minmax(0, 1fr) }
+  #contact .modern-input.textarea { height: 80px; min-height: 80px }
+  @media (max-width: 999px) {
+    #contact .modern-contact-card { grid-template-columns: minmax(0, 1fr); max-width: 660px; margin-inline: auto }
+  }
+  @media (max-width: 540px) {
+    #contact .social-links-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    #contact .contact-form-column { padding: 16px 0 0; background: none; border: 0; border-top: 1px solid var(--border-card); border-radius: 0 }
+    #contact .email-box { flex-wrap: wrap }
+    #contact .social-btn { padding-inline: 4px }
+  }
+  @media (min-width: 1000px) and (max-height: 690px) {
+    main > #contact { padding-block: 6px 18px }
+    #contact .modern-contact-card { padding-block: 14px }
+    #contact .section-title-modern { font-size: 1.65rem }
+    #contact :is(.section-subtitle-modern, .contact-info-body, .form-subtitle) { font-size: .86rem; line-height: 1.4 }
+    #contact .contact-channels { grid-template-columns: auto 1fr; gap: 6px 14px; margin-top: 8px }
+    #contact .email-box { grid-column: 1 / -1 }
+    #contact .channel-item { gap: 7px }
+    #contact .channel-value { font-size: .78rem }
+    #contact .social-connect-block { line-height: 1.2; margin-top: 8px }
+    #contact .social-btn { min-height: 36px; padding-inline: 8px }
+    #contact .contact-form-column { padding: 14px }
+    #contact .modern-input { min-height: 40px; padding-block: 7px }
+    #contact .modern-input.textarea { min-height: 72px; height: 72px }
+  }
+}
