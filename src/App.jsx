@@ -681,15 +681,6 @@ function App() {
                     </div>
 
                     <div className="project-card-actions-dual">
-                      <button
-                        type="button"
-                        className="btn btn-outline btn-specs-quick"
-                        tabIndex={copy === 1 ? 0 : -1}
-                        onClick={() => setSelectedProject(proj)}
-                      >
-                        <ion-icon name="eye-outline" className="btn-icon"></ion-icon>
-                        <span>Inspect Specs</span>
-                      </button>
                       {proj.live && (
                         <a className="btn btn-outline" href={proj.live} tabIndex={copy === 1 ? 0 : -1}
                           target="_blank" rel="noopener noreferrer">
