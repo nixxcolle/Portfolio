@@ -52,26 +52,27 @@
   .hero-card-floating-badge.badge-bottom { bottom:0; left:-18px; transform:translateY(70%) }
   .hero-card-floating-badge.badge-bottom ion-icon { color:var(--mint) }
   .skills-band {
-    display:flex; justify-content:center; align-items:center; gap:clamp(28px,10vw,155px);
-    padding:20px; border-block:1px solid var(--border-subtle);
+    display:grid; justify-items:center; gap:14px; grid-template-columns:minmax(0,1fr);
+    padding:18px 0 22px; border-block:1px solid var(--border-subtle);
     background:linear-gradient(100deg,#141b29,#182337 55%,#101723);
   }
-  .skills-band h2 { font:700 clamp(1.6rem,4vw,3.6rem)/1 var(--font-display); letter-spacing:-.04em }
+  .skills-band h2 { font:700 1rem/1.3 var(--font-display); letter-spacing:.14em }
   .skills-band h2::before { content:'\2726'; margin-right:.5em; color:var(--primary); font-size:.7em }
-  .skills-window { width:min(100%,340px); overflow:hidden }
-  .skills-reel ul { list-style:none; display:grid; gap:10px; padding-bottom:10px }
+  .skills-window { width:min(100%,1440px); overflow-x:auto }
+  .skills-reel { display:flex; width:max-content; min-width:100% }
+  .skills-reel ul { display:flex; flex:1 0 auto; justify-content:space-around; list-style:none; gap:14px; padding-right:14px }
   .skills-reel li {
-    display:flex; align-items:center; gap:16px; padding-inline:24px; min-height:50px;
-    border:1px solid var(--border-card); border-radius:15px;
+    display:flex; align-items:center; gap:10px; padding-inline:18px; min-height:44px; white-space:nowrap;
+    border:1px solid var(--border-card); border-radius:99px;
     background:var(--bg-surface); font-weight:600;
   }
   .skills-reel ion-icon { font-size:1.35rem; color:var(--primary) }
   .skills-reel li:nth-child(even) ion-icon { color:var(--mint) }
   @media (prefers-reduced-motion:no-preference) {
-    .skills-window { height:240px; mask-image:linear-gradient(transparent,#000 16% 84%,transparent) }
-    .skills-reel { animation:rise-skills 20s linear infinite }
+    .skills-window { overflow:clip; mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent) }
+    .skills-reel { min-width:200%; animation:scroll-skills 32s linear infinite }
   }
-  @keyframes rise-skills { to { transform:translateY(-50%) } }
+  @keyframes scroll-skills { to { transform:translateX(-50%) } }
   #project-catalog {
     --rail-card:min(100%,max(370px,44%));
     padding:10px 0 22px; margin:0; scroll-padding:0;
@@ -112,7 +113,6 @@
     .hero-badge-pill { align-self:flex-start }
     .hero-metrics { width:100% }
     .hero-name-gradient { font-size:clamp(2.1rem,8.2vw,3.4rem) }
-    .skills-band { flex-direction:column; gap:16px; padding-block:32px }
     #project-catalog { --rail-card:min(100%,410px) }
   }
   @media (hover:hover) and (pointer:fine) {
