@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import './index.css';
 import LoadingScreen from './LoadingScreen';
+import Proof from './Proof';
+import useProjectLoop from './useProjectLoop';
 import TechMarquee from './TechMarquee';
 
 // Base URL from vite.config.js (e.g. '/Portfolio/'). Used so images and files
@@ -28,7 +30,6 @@ function App() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [catalogEdges, setCatalogEdges] = useState({ start: true, end: true });
 
   // Contact form state
   const [formData, setFormData] = useState({
@@ -46,42 +47,7 @@ function App() {
   const elementsRef = useRef([]);
   const modalRef = useRef(null);
   const mobileToggleRef = useRef(null);
-  const projectRailRef = useRef(null);
-
-  useEffect(() => {
-    const rail = projectRailRef.current;
-    rail.scrollTo({ left: 0, behavior: 'instant' });
-
-    const updateEdges = () => {
-      const start = rail.scrollLeft < 2;
-      const end = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
-      setCatalogEdges((previous) => (
-        previous.start === start && previous.end === end ? previous : { start, end }
-      ));
-    };
-
-    const observer = new ResizeObserver(updateEdges);
-    observer.observe(rail);
-    rail.addEventListener('scroll', updateEdges, { passive: true });
-    updateEdges();
-
-    return () => {
-      observer.disconnect();
-      rail.removeEventListener('scroll', updateEdges);
-    };
-  }, [projectFilter]);
-
-  const moveCatalog = (direction) => {
-    const rail = projectRailRef.current;
-    const [first, second] = rail.children;
-    if (!second || (direction < 0 ? catalogEdges.start : catalogEdges.end)) return;
-
-    const step = second.offsetLeft - first.offsetLeft;
-    rail.scrollBy({
-      left: direction * step,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-    });
-  };
+  const [projectRailRef, moveCatalog] = useProjectLoop(projectFilter, selectedProject);
 
   // Scroll listener for sticky header, scroll-to-top button, and reading progress bar
   useEffect(() => {
@@ -630,7 +596,6 @@ function App() {
                   className="motion-control"
                   aria-label="Previous project"
                   aria-controls="project-catalog"
-                  aria-disabled={catalogEdges.start}
                   onClick={() => moveCatalog(-1)}
                 >
                   <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
@@ -640,7 +605,6 @@ function App() {
                   className="motion-control"
                   aria-label="Next project"
                   aria-controls="project-catalog"
-                  aria-disabled={catalogEdges.end}
                   onClick={() => moveCatalog(1)}
                 >
                   <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
@@ -682,9 +646,9 @@ function App() {
               </div>
             </div>
 
-            <div className="projects-card-grid" id="project-catalog" ref={projectRailRef} aria-live="polite">
-              {filteredProjects.map((proj) => (
-                <div className="modern-project-card" key={`${projectFilter}-${proj.id}`}>
+            <div className="projects-card-grid" id="project-catalog" ref={projectRailRef}>
+              {Array.from({ length: 5 }, (_, copy) => filteredProjects.map((proj) => (
+                <div className="modern-project-card" aria-hidden={copy !== 1 || undefined} key={`${copy}-${projectFilter}-${proj.id}`}>
                   <div className="project-card-details">
                     <div className="project-card-top">
                       <div className="project-card-image-box" style={{ backgroundColor: proj.color }}>
@@ -725,12 +689,14 @@ function App() {
                       <button
                         type="button"
                         className="btn btn-outline btn-specs-quick"
+                        tabIndex={copy === 1 ? 0 : -1}
                         onClick={() => setSelectedProject(proj)}
                       >
                         <ion-icon name="eye-outline" className="btn-icon"></ion-icon>
                         <span>Inspect Specs</span>
                       </button>
                       <a
+                        tabIndex={copy === 1 ? 0 : -1}
                         href={proj.github}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -742,7 +708,7 @@ function App() {
                     </div>
                   </div>
                 </div>
-              ))}
+              )))}
             </div>
           </div>
         </section>
@@ -970,6 +936,7 @@ function App() {
                   <ion-icon name="ribbon-outline"></ion-icon>
                   <span>IC Gates • Breadboarding • Boolean Optimization</span>
                 </div>
+                <Proof slug="cpe-challenge" title="Regional CpE Challenge" />
               </div>
 
               {/* Achievement 2 */}
@@ -988,6 +955,7 @@ function App() {
                   <ion-icon name="code-working-outline"></ion-icon>
                   <span>Hackathon Finalist • Native Java • Cloud DB</span>
                 </div>
+                <Proof slug="rscene-2025" title="RSCENE 2025 Hackathon" />
               </div>
 
               {/* Achievement 3 */}
@@ -1006,6 +974,7 @@ function App() {
                   <ion-icon name="checkmark-done-circle-outline"></ion-icon>
                   <span>Time Management • Technical Leadership</span>
                 </div>
+                <Proof slug="leadership" title="Computer Engineering Leadership" />
               </div>
 
               {/* Achievement 4 */}
@@ -1024,6 +993,7 @@ function App() {
                   <ion-icon name="shield-checkmark-outline"></ion-icon>
                   <span>Full-Stack • Embedded • Verified Skills</span>
                 </div>
+                <Proof slug="certifications" title="Technical Certifications" />
               </div>
             </div>
           </div>
