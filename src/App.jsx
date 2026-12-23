@@ -1,6 +1,9 @@
+import Backdrop from './Backdrop';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import './index.css';
 import LoadingScreen from './LoadingScreen';
+import Proof from './Proof';
+import useProjectLoop from './useProjectLoop';
 import TechMarquee from './TechMarquee';
 
 // Base URL from vite.config.js (e.g. '/Portfolio/'). Used so images and files
@@ -26,9 +29,7 @@ function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [isLoaded, setIsLoaded] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [catalogEdges, setCatalogEdges] = useState({ start: true, end: true });
 
   // Contact form state
   const [formData, setFormData] = useState({
@@ -46,42 +47,7 @@ function App() {
   const elementsRef = useRef([]);
   const modalRef = useRef(null);
   const mobileToggleRef = useRef(null);
-  const projectRailRef = useRef(null);
-
-  useEffect(() => {
-    const rail = projectRailRef.current;
-    rail.scrollTo({ left: 0, behavior: 'instant' });
-
-    const updateEdges = () => {
-      const start = rail.scrollLeft < 2;
-      const end = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
-      setCatalogEdges((previous) => (
-        previous.start === start && previous.end === end ? previous : { start, end }
-      ));
-    };
-
-    const observer = new ResizeObserver(updateEdges);
-    observer.observe(rail);
-    rail.addEventListener('scroll', updateEdges, { passive: true });
-    updateEdges();
-
-    return () => {
-      observer.disconnect();
-      rail.removeEventListener('scroll', updateEdges);
-    };
-  }, [projectFilter]);
-
-  const moveCatalog = (direction) => {
-    const rail = projectRailRef.current;
-    const [first, second] = rail.children;
-    if (!second || (direction < 0 ? catalogEdges.start : catalogEdges.end)) return;
-
-    const step = second.offsetLeft - first.offsetLeft;
-    rail.scrollBy({
-      left: direction * step,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-    });
-  };
+  const [projectRailRef, moveCatalog] = useProjectLoop(projectFilter, selectedProject);
 
   // Scroll listener for sticky header, scroll-to-top button, and reading progress bar
   useEffect(() => {
@@ -139,8 +105,6 @@ function App() {
     let revealObserver;
     // Observe after layout without hiding content while JavaScript initializes.
     const timer = setTimeout(() => {
-      setIsLoaded(true);
-
       revealObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -303,18 +267,17 @@ function App() {
       id: 'shield',
       title: 'SHIELD',
       subtitle: 'Smart Home Integration for Digital Security',
-      category: 'iot',
-      tagText: 'SMART SECURITY & IOT',
+      category: 'mobile',
+      tagText: 'MOBILE APP & CLOUD',
       status: 'PROTOTYPE VERIFIED',
-      desc: 'An integrated IoT home automation & security platform enabling property owners to monitor multi-sensor telemetry, receive real-time intrusion alerts, and control actuators remotely.',
-      longDesc: 'SHIELD was engineered to address real-world home security vulnerabilities through interconnected microcontrollers, cloud event triggers, and an intuitive mobile dashboard. Built with Flutter for cross-platform agility and Google Firebase for sub-second telemetry delivery, the system integrates motion detectors, ultrasonic range sensors, and relay-driven door lock actuators. Sensor nodes push live state changes to the cloud, allowing the mobile client to dispatch immediate push notifications and provide remote manual overrides.',
+      desc: 'SHIELD is a Flutter mobile app that uses Firebase to sync security updates and deliver real-time alerts to property owners.',
       highlights: [
-        'Multi-sensor IoT ecosystem with instant intrusion telemetry',
-        'Firebase cloud synchronization with sub-second alert triggers',
-        'Cross-platform Flutter mobile UI for remote actuator control'
+        'Cloud synchronization with Firebase',
+        'Real-time security alerts',
+        'Cross-platform mobile interface built with Flutter'
       ],
-      architecture: 'ESP32 / Arduino Microcontroller → MQTT / Firebase Telemetry → Flutter Mobile Dashboard',
-      tech: ['FLUTTER', 'FIREBASE', 'DART', 'ESP32', 'C++', 'IOT SENSORS'],
+      architecture: 'Flutter mobile app ↔ Firebase',
+      tech: ['FLUTTER', 'FIREBASE', 'DART'],
       github: 'https://github.com/CoDeX-Ray/SHIELD',
       featured: true,
       color: '#132822',
@@ -340,6 +303,26 @@ function App() {
       featured: true,
       color: '#2a1a1f',
       image: BASE + 'images/dalak8.png'
+    },
+    {
+      id: 'kaani-web',
+      title: 'Kaani Web',
+      subtitle: 'Agriculture & Fisheries Learning Hub',
+      category: 'web',
+      tagText: 'WEB DEVELOPMENT',
+      status: 'LIVE',
+      desc: 'Kaani Web helps farmers, fishers, and students understand agricultural and fisheries laws through practical guides, interactive quizzes, and sustainability resources.',
+      highlights: [
+        'Learning materials in English, Tagalog, and Waray-Waray',
+        'Quizzes and guides on farming, fishing, and sustainable practices',
+        'A prototype marketplace for local products'
+      ],
+      architecture: 'React + TypeScript → Vite build → GitHub Pages',
+      tech: ['REACT', 'TYPESCRIPT', 'VITE', 'GITHUB PAGES'],
+      github: 'https://github.com/nixxcolle/Kaani-web',
+      live: 'https://nixxcolle.github.io/Kaani-web/',
+      color: '#ffffff',
+      image: BASE + 'images/kaani.png'
     }
   ];
 
@@ -358,41 +341,7 @@ function App() {
 
       {isLoading && <LoadingScreen onFinish={handleLoadingFinish} />}
 
-      {/* Multi-layered Custom Backdrop System */}
-      <div className="ambient-backdrop-system" aria-hidden="true">
-        <div className="mesh-glow mesh-1"></div>
-        <div className="mesh-glow mesh-2"></div>
-        <div className="mesh-glow mesh-3"></div>
-        <div className="mesh-glow mesh-4"></div>
-        <div className="mesh-glow mesh-5"></div>
-        <div className="cursor-spotlight-glow"></div>
-        <div className="cyber-tech-grid"></div>
-
-        {/* Floating Cyber Geometric Shapes & Code Tokens */}
-        <div className="floating-shapes-layer">
-          <div className="floating-shape shape-cross cross-1"></div>
-          <div className="floating-shape shape-cross cross-2"></div>
-          <div className="floating-shape shape-cross cross-3"></div>
-          <div className="floating-shape shape-diamond diamond-1"></div>
-          <div className="floating-shape shape-diamond diamond-2"></div>
-          <div className="floating-shape shape-ring ring-1"></div>
-          <div className="floating-shape shape-ring ring-2"></div>
-          <div className="floating-shape shape-token token-1">&lt;CpE /&gt;</div>
-          <div className="floating-shape shape-token token-2">01001001</div>
-          <div className="floating-shape shape-token token-3">&#123; logic: 1 &#125;</div>
-        </div>
-
-        <div className="floating-icons-layer">
-          <div className="float-container float-1"><ion-icon name="hardware-chip-outline" className="dance-icon"></ion-icon></div>
-          <div className="float-container float-2"><ion-icon name="code-slash-outline" className="dance-icon"></ion-icon></div>
-          <div className="float-container float-3"><ion-icon name="terminal-outline" className="dance-icon"></ion-icon></div>
-          <div className="float-container float-4"><ion-icon name="git-branch-outline" className="dance-icon"></ion-icon></div>
-          <div className="float-container float-5"><ion-icon name="layers-outline" className="dance-icon"></ion-icon></div>
-          <div className="float-container float-6"><ion-icon name="radio-button-on-outline" className="dance-icon"></ion-icon></div>
-          <div className="float-container float-7"><ion-icon name="cube-outline" className="dance-icon"></ion-icon></div>
-          <div className="float-container float-8"><ion-icon name="game-controller-outline" className="dance-icon"></ion-icon></div>
-        </div>
-      </div>
+      <Backdrop />
 
       {/* Sticky Navigation Header */}
       <header className={`header ${headerScrolled ? 'scrolled' : ''}`}>
@@ -487,7 +436,7 @@ function App() {
         {/* =========================================================
             SECTION 1: HERO / INTRODUCTION (#home)
            ========================================================= */}
-        <section className={`hero container ${isLoaded ? 'hero-animated' : ''}`} id="home">
+        <section className="hero container hero-animated" id="home">
           <div className="hero-content">
             <h1 className="hero-title">
               <span className="hero-greeting">
@@ -613,7 +562,7 @@ function App() {
               <span className="section-tag-modern">01 • PORTFOLIO</span>
               <h2 className="section-title-modern">Recent Builds</h2>
               <p className="section-subtitle-modern">
-                Projects in mobile app development and IoT security
+                Projects in mobile app development, cloud services, and web development
               </p>
             </div>
 
@@ -630,7 +579,6 @@ function App() {
                   className="motion-control"
                   aria-label="Previous project"
                   aria-controls="project-catalog"
-                  aria-disabled={catalogEdges.start}
                   onClick={() => moveCatalog(-1)}
                 >
                   <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
@@ -640,7 +588,6 @@ function App() {
                   className="motion-control"
                   aria-label="Next project"
                   aria-controls="project-catalog"
-                  aria-disabled={catalogEdges.end}
                   onClick={() => moveCatalog(1)}
                 >
                   <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
@@ -658,17 +605,6 @@ function App() {
                   <span className="filter-count-badge">{projectsData.length}</span>
                 </button>
                 <button
-                  className={`filter-btn ${projectFilter === 'iot' ? 'active' : ''}`}
-                  aria-pressed={projectFilter === 'iot'}
-                  onClick={() => setProjectFilter('iot')}
-                >
-                  <ion-icon name="hardware-chip-outline"></ion-icon>
-                  <span>IoT & Embedded</span>
-                  <span className="filter-count-badge">
-                    {projectsData.filter((p) => p.category === 'iot').length}
-                  </span>
-                </button>
-                <button
                   className={`filter-btn ${projectFilter === 'mobile' ? 'active' : ''}`}
                   aria-pressed={projectFilter === 'mobile'}
                   onClick={() => setProjectFilter('mobile')}
@@ -679,12 +615,23 @@ function App() {
                     {projectsData.filter((p) => p.category === 'mobile').length}
                   </span>
                 </button>
+                <button
+                  className={`filter-btn ${projectFilter === 'web' ? 'active' : ''}`}
+                  aria-pressed={projectFilter === 'web'}
+                  onClick={() => setProjectFilter('web')}
+                >
+                  <ion-icon name="globe-outline"></ion-icon>
+                  <span>Web</span>
+                  <span className="filter-count-badge">
+                    {projectsData.filter((p) => p.category === 'web').length}
+                  </span>
+                </button>
               </div>
             </div>
 
-            <div className="projects-card-grid" id="project-catalog" ref={projectRailRef} aria-live="polite">
-              {filteredProjects.map((proj) => (
-                <div className="modern-project-card" key={`${projectFilter}-${proj.id}`}>
+            <div className="projects-card-grid" id="project-catalog" ref={projectRailRef}>
+              {Array.from({ length: 5 }, (_, copy) => filteredProjects.map((proj) => (
+                <div className="modern-project-card" aria-hidden={copy !== 1 || undefined} key={`${copy}-${projectFilter}-${proj.id}`}>
                   <div className="project-card-details">
                     <div className="project-card-top">
                       <div className="project-card-image-box" style={{ backgroundColor: proj.color }}>
@@ -722,15 +669,15 @@ function App() {
                     </div>
 
                     <div className="project-card-actions-dual">
-                      <button
-                        type="button"
-                        className="btn btn-outline btn-specs-quick"
-                        onClick={() => setSelectedProject(proj)}
-                      >
-                        <ion-icon name="eye-outline" className="btn-icon"></ion-icon>
-                        <span>Inspect Specs</span>
-                      </button>
+                      {proj.live && (
+                        <a className="btn btn-outline" href={proj.live} tabIndex={copy === 1 ? 0 : -1}
+                          target="_blank" rel="noopener noreferrer">
+                          <ion-icon name="open-outline" className="btn-icon"></ion-icon>
+                          <span>Live Site</span>
+                        </a>
+                      )}
                       <a
+                        tabIndex={copy === 1 ? 0 : -1}
                         href={proj.github}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -742,7 +689,7 @@ function App() {
                     </div>
                   </div>
                 </div>
-              ))}
+              )))}
             </div>
           </div>
         </section>
@@ -970,6 +917,7 @@ function App() {
                   <ion-icon name="ribbon-outline"></ion-icon>
                   <span>IC Gates • Breadboarding • Boolean Optimization</span>
                 </div>
+                <Proof slug="cpe-challenge" title="Regional CpE Challenge" />
               </div>
 
               {/* Achievement 2 */}
@@ -988,6 +936,7 @@ function App() {
                   <ion-icon name="code-working-outline"></ion-icon>
                   <span>Hackathon Finalist • Native Java • Cloud DB</span>
                 </div>
+                <Proof slug="rscene-2025" title="RSCENE 2025 Hackathon" />
               </div>
 
               {/* Achievement 3 */}
@@ -1006,6 +955,7 @@ function App() {
                   <ion-icon name="checkmark-done-circle-outline"></ion-icon>
                   <span>Time Management • Technical Leadership</span>
                 </div>
+                <Proof slug="leadership" title="Computer Engineering Leadership" />
               </div>
 
               {/* Achievement 4 */}
@@ -1024,6 +974,7 @@ function App() {
                   <ion-icon name="shield-checkmark-outline"></ion-icon>
                   <span>Full-Stack • Embedded • Verified Skills</span>
                 </div>
+                <Proof slug="certifications" title="Technical Certifications" />
               </div>
             </div>
           </div>
@@ -1398,6 +1349,12 @@ function App() {
             </div>
 
             <div className="modal-footer-actions">
+              {selectedProject.live && (
+                <a className="btn btn-outline" href={selectedProject.live} target="_blank" rel="noopener noreferrer">
+                  <ion-icon name="open-outline" className="btn-icon"></ion-icon>
+                  <span>Live Site</span>
+                </a>
+              )}
               <a
                 href={selectedProject.github}
                 target="_blank"
