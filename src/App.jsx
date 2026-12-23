@@ -304,6 +304,26 @@ function App() {
       featured: true,
       color: '#2a1a1f',
       image: BASE + 'images/dalak8.png'
+    },
+    {
+      id: 'kaani-web',
+      title: 'Kaani Web',
+      subtitle: 'Agriculture & Fisheries Learning Hub',
+      category: 'web',
+      tagText: 'WEB DEVELOPMENT',
+      status: 'LIVE',
+      desc: 'Kaani Web helps farmers, fishers, and students understand agricultural and fisheries laws through practical guides, interactive quizzes, and sustainability resources.',
+      highlights: [
+        'Learning materials in English, Tagalog, and Waray-Waray',
+        'Quizzes and guides on farming, fishing, and sustainable practices',
+        'A prototype marketplace for local products'
+      ],
+      architecture: 'React + TypeScript → Vite build → GitHub Pages',
+      tech: ['REACT', 'TYPESCRIPT', 'VITE', 'GITHUB PAGES'],
+      github: 'https://github.com/nixxcolle/Kaani-web',
+      live: 'https://nixxcolle.github.io/Kaani-web/',
+      color: '#ffffff',
+      image: BASE + 'images/kaani.png'
     }
   ];
 
@@ -543,7 +563,7 @@ function App() {
               <span className="section-tag-modern">01 • PORTFOLIO</span>
               <h2 className="section-title-modern">Recent Builds</h2>
               <p className="section-subtitle-modern">
-                Projects in mobile app development and IoT security
+                Projects in mobile app development, IoT security, and web development
               </p>
             </div>
 
@@ -607,6 +627,17 @@ function App() {
                     {projectsData.filter((p) => p.category === 'mobile').length}
                   </span>
                 </button>
+                <button
+                  className={`filter-btn ${projectFilter === 'web' ? 'active' : ''}`}
+                  aria-pressed={projectFilter === 'web'}
+                  onClick={() => setProjectFilter('web')}
+                >
+                  <ion-icon name="globe-outline"></ion-icon>
+                  <span>Web</span>
+                  <span className="filter-count-badge">
+                    {projectsData.filter((p) => p.category === 'web').length}
+                  </span>
+                </button>
               </div>
             </div>
 
@@ -659,6 +690,13 @@ function App() {
                         <ion-icon name="eye-outline" className="btn-icon"></ion-icon>
                         <span>Inspect Specs</span>
                       </button>
+                      {proj.live && (
+                        <a className="btn btn-outline" href={proj.live} tabIndex={copy === 1 ? 0 : -1}
+                          target="_blank" rel="noopener noreferrer">
+                          <ion-icon name="open-outline" className="btn-icon"></ion-icon>
+                          <span>Live Site</span>
+                        </a>
+                      )}
                       <a
                         tabIndex={copy === 1 ? 0 : -1}
                         href={proj.github}
@@ -1332,6 +1370,12 @@ function App() {
             </div>
 
             <div className="modal-footer-actions">
+              {selectedProject.live && (
+                <a className="btn btn-outline" href={selectedProject.live} target="_blank" rel="noopener noreferrer">
+                  <ion-icon name="open-outline" className="btn-icon"></ion-icon>
+                  <span>Live Site</span>
+                </a>
+              )}
               <a
                 href={selectedProject.github}
                 target="_blank"
