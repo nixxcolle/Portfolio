@@ -1,0 +1,99 @@
+@media screen {
+  .portfolio-app .ambient-backdrop-system {
+    position: fixed;
+    inset: 0;
+    height: 100%;
+    pointer-events: none;
+    contain: strict;
+    --dx: 0px;
+    --dy: 0px;
+    --tilt: 0deg;
+  }
+
+  .stardust {
+    position: absolute;
+    inset: -55px;
+    background:
+      radial-gradient(circle at 23% 64%, #ffb2d2a6 1px, transparent 1.6px) 0 0 / 317px 263px,
+      radial-gradient(circle at 78% 18%, #a4edff80 1px, transparent 1.7px) 0 0 / 231px 307px,
+      radial-gradient(circle at 42% 31%, #c4c9ff73 .7px, transparent 1.3px) 0 0 / 137px 179px;
+    mask-image: linear-gradient(90deg, black, #0003 35%, #0004 62%, black);
+    transform: translate3d(calc(var(--dx) * -.45), calc(var(--dy) * .6), 0);
+    transition: transform 1.2s ease-out;
+  }
+
+  .coil-field, .orbit-field {
+    position: absolute;
+    aspect-ratio: 1;
+    perspective: 850px;
+    transition: transform .8s ease-out;
+  }
+  .coil-field {
+    width: clamp(170px, 19vw, 340px);
+    right: -5%;
+    top: 10%;
+    color: #97e4ed;
+    opacity: .34;
+    transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--tilt));
+    background: radial-gradient(closest-side, #66ccff36, transparent);
+  }
+  .orbit-field {
+    width: clamp(140px, 16vw, 280px);
+    left: -4%;
+    top: 57%;
+    color: #ffa4ce;
+    opacity: .42;
+    transform: translate3d(calc(var(--dx) * -.65), calc(var(--dy) * 1.25), 0) rotate(calc(-1 * var(--tilt)));
+    background: radial-gradient(closest-side, #ee78ae33, transparent);
+  }
+  .orbital, .coil {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+  .orbital { transform: rotateX(32deg) rotateY(18deg) }
+  .coil { transform: rotateZ(-32deg) rotateX(37deg) }
+  .orbital span, .coil span {
+    position: absolute;
+    inset: 6%;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+  .coil span { inset: 37% }
+  .orbital span::after, .orbit-field::before {
+    content: '';
+    position: absolute;
+    width: 5%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 25%, white, currentColor 45%, #934879);
+    box-shadow: 0 0 12px currentColor;
+    top: 47.5%;
+    left: -2.5%;
+  }
+  .orbit-field::before { width: 10%; inset: 45% }
+  .orbital span:nth-child(2) { color: #b9bcff }
+  .orbital span:nth-child(3) { color: #8cdece }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .orbital { animation: turn-orbits 42s linear infinite }
+    .coil { animation: turn-coil 32s ease-in-out infinite }
+  }
+  @keyframes turn-orbits {
+    from { transform: rotateX(32deg) rotateY(18deg) rotateZ(0deg) }
+    to { transform: rotateX(392deg) rotateY(18deg) rotateZ(360deg) }
+  }
+  @keyframes turn-coil {
+    0% { transform: translateY(0) rotateZ(-32deg) rotateX(37deg) rotateY(0deg) }
+    50% { transform: translateY(7%) rotateZ(-12deg) rotateX(64deg) rotateY(90deg) }
+    100% { transform: translateY(0) rotateZ(-32deg) rotateX(37deg) rotateY(180deg) }
+  }
+  @media (max-width: 800px) {
+    .coil-field { right: -80px; top: 26%; opacity: .22 }
+    .orbit-field { left: -70px; top: 62%; opacity: .26 }
+    .coil span:nth-child(even) { display: none }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stardust, .orbit-field, .coil-field { transition: none }
+  }
+}

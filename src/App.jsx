@@ -1,3 +1,4 @@
+import Backdrop from './Backdrop';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import './index.css';
 import LoadingScreen from './LoadingScreen';
@@ -324,41 +325,7 @@ function App() {
 
       {isLoading && <LoadingScreen onFinish={handleLoadingFinish} />}
 
-      {/* Multi-layered Custom Backdrop System */}
-      <div className="ambient-backdrop-system" aria-hidden="true">
-        <div className="mesh-glow mesh-1"></div>
-        <div className="mesh-glow mesh-2"></div>
-        <div className="mesh-glow mesh-3"></div>
-        <div className="mesh-glow mesh-4"></div>
-        <div className="mesh-glow mesh-5"></div>
-        <div className="cursor-spotlight-glow"></div>
-        <div className="cyber-tech-grid"></div>
-
-        {/* Floating Cyber Geometric Shapes & Code Tokens */}
-        <div className="floating-shapes-layer">
-          <div className="floating-shape shape-cross cross-1"></div>
-          <div className="floating-shape shape-cross cross-2"></div>
-          <div className="floating-shape shape-cross cross-3"></div>
-          <div className="floating-shape shape-diamond diamond-1"></div>
-          <div className="floating-shape shape-diamond diamond-2"></div>
-          <div className="floating-shape shape-ring ring-1"></div>
-          <div className="floating-shape shape-ring ring-2"></div>
-          <div className="floating-shape shape-token token-1">&lt;CpE /&gt;</div>
-          <div className="floating-shape shape-token token-2">01001001</div>
-          <div className="floating-shape shape-token token-3">&#123; logic: 1 &#125;</div>
-        </div>
-
-        <div className="floating-icons-layer">
-          <div className="float-container float-1"><ion-icon name="hardware-chip-outline" className="dance-icon"></ion-icon></div>
-          <div className="float-container float-2"><ion-icon name="code-slash-outline" className="dance-icon"></ion-icon></div>
-          <div className="float-container float-3"><ion-icon name="terminal-outline" className="dance-icon"></ion-icon></div>
-          <div className="float-container float-4"><ion-icon name="git-branch-outline" className="dance-icon"></ion-icon></div>
-          <div className="float-container float-5"><ion-icon name="layers-outline" className="dance-icon"></ion-icon></div>
-          <div className="float-container float-6"><ion-icon name="radio-button-on-outline" className="dance-icon"></ion-icon></div>
-          <div className="float-container float-7"><ion-icon name="cube-outline" className="dance-icon"></ion-icon></div>
-          <div className="float-container float-8"><ion-icon name="game-controller-outline" className="dance-icon"></ion-icon></div>
-        </div>
-      </div>
+      <Backdrop />
 
       {/* Sticky Navigation Header */}
       <header className={`header ${headerScrolled ? 'scrolled' : ''}`}>
