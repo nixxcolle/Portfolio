@@ -267,18 +267,17 @@ function App() {
       id: 'shield',
       title: 'SHIELD',
       subtitle: 'Smart Home Integration for Digital Security',
-      category: 'iot',
-      tagText: 'SMART SECURITY & IOT',
+      category: 'mobile',
+      tagText: 'MOBILE APP & CLOUD',
       status: 'PROTOTYPE VERIFIED',
-      desc: 'An integrated IoT home automation & security platform enabling property owners to monitor multi-sensor telemetry, receive real-time intrusion alerts, and control actuators remotely.',
-      longDesc: 'SHIELD was engineered to address real-world home security vulnerabilities through interconnected microcontrollers, cloud event triggers, and an intuitive mobile dashboard. Built with Flutter for cross-platform agility and Google Firebase for sub-second telemetry delivery, the system integrates motion detectors, ultrasonic range sensors, and relay-driven door lock actuators. Sensor nodes push live state changes to the cloud, allowing the mobile client to dispatch immediate push notifications and provide remote manual overrides.',
+      desc: 'SHIELD is a Flutter mobile app that uses Firebase to sync security updates and deliver real-time alerts to property owners.',
       highlights: [
-        'Multi-sensor IoT ecosystem with instant intrusion telemetry',
-        'Firebase cloud synchronization with sub-second alert triggers',
-        'Cross-platform Flutter mobile UI for remote actuator control'
+        'Cloud synchronization with Firebase',
+        'Real-time security alerts',
+        'Cross-platform mobile interface built with Flutter'
       ],
-      architecture: 'ESP32 / Arduino Microcontroller → MQTT / Firebase Telemetry → Flutter Mobile Dashboard',
-      tech: ['FLUTTER', 'FIREBASE', 'DART', 'ESP32', 'C++', 'IOT SENSORS'],
+      architecture: 'Flutter mobile app ↔ Firebase',
+      tech: ['FLUTTER', 'FIREBASE', 'DART'],
       github: 'https://github.com/CoDeX-Ray/SHIELD',
       featured: true,
       color: '#132822',
@@ -563,7 +562,7 @@ function App() {
               <span className="section-tag-modern">01 • PORTFOLIO</span>
               <h2 className="section-title-modern">Recent Builds</h2>
               <p className="section-subtitle-modern">
-                Projects in mobile app development, IoT security, and web development
+                Projects in mobile app development, cloud services, and web development
               </p>
             </div>
 
@@ -604,17 +603,6 @@ function App() {
                   <ion-icon name="grid-outline"></ion-icon>
                   <span>All Projects</span>
                   <span className="filter-count-badge">{projectsData.length}</span>
-                </button>
-                <button
-                  className={`filter-btn ${projectFilter === 'iot' ? 'active' : ''}`}
-                  aria-pressed={projectFilter === 'iot'}
-                  onClick={() => setProjectFilter('iot')}
-                >
-                  <ion-icon name="hardware-chip-outline"></ion-icon>
-                  <span>IoT & Embedded</span>
-                  <span className="filter-count-badge">
-                    {projectsData.filter((p) => p.category === 'iot').length}
-                  </span>
                 </button>
                 <button
                   className={`filter-btn ${projectFilter === 'mobile' ? 'active' : ''}`}
